@@ -1,0 +1,21 @@
+{
+  "name": "demo-project",
+  "version": "1.0.0",
+  "description": "This project is the demo project for Lesson 41.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/burcukayan/demo-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/burcukayan/demo-project/issues"
+  },
+  "homepage": "https://github.com/burcukayan/demo-project#readme"
+}
