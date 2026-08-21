@@ -1,30 +1,47 @@
-const express = require('express');
+const express = require("express");
 const app = express();
 const port = 3009;
 
 app.use(express.json());
 
-app.get('/', (req, res) => {
-  res.send('Hello, World!');
+app.get("/v1/users", (req, res) => {
+  const users = [
+    { id: 1, username: "burcu", email: "burcu@example.com" },
+    { id: 2, username: "sahin", email: "sahin@example.com" },
+  ];
+
+  res.json(users);
 });
 
-app.post('/', (req, res) => {
-  console.log(req.body);
-  
-  if (!req.body.name || !req.body.age) {
-    return res.status(400).send('Name and age are required!');
-  } else {
-    const {name, age} = req.body;
-    res.send({data: {name: name.toUpperCase(), age: age}});
+app.post("/v1/users", (req, res) => {
+  const { username, email } = req.body;
+
+  if (!username || !email) {
+    return res.status(400).json({ error: "username ve email is required!" });
   }
+
+  res.status(201).json({
+    username: username,
+    email: email,
+    createdAt: new Date().toISOString(),
+  });
 });
 
-app.put('/', (req, res) => {
-  res.send('Data updated!');
-});
+app.post("/v2/users", (req, res) => {
+  const { name, surname, email } = req.body;
 
-app.delete('/', (req, res) => {
-  res.send('Data deleted!');
+  if (!name || !surname || !email) {
+    return res
+      .status(400)
+      .json({ error: "name, surname ve email alanlarının tamamı zorunludur!" });
+  }
+
+  res.status(201).json({
+    name: name,
+    surname: surname,
+    email: email,
+    createdAt: new Date().toISOString(),
+  });
 });
 
 app.listen(port, () => {
